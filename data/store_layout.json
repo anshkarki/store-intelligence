@@ -1,0 +1,113 @@
+{
+  "store_id": "ST1008",
+  "store_name": "Brigade_Bangalore",
+  "city": "Bangalore",
+  "open_hours": { "open": "10:00", "close": "22:00" },
+  "cameras": [
+    {
+      "camera_id": "CAM_ENTRY_01",
+      "type": "entry_exit",
+      "description": "Entry/exit threshold — glass door on left wall",
+      "entry_line_y_ratio": 0.5,
+      "covers_zones": ["ENTRY_ZONE"]
+    },
+    {
+      "camera_id": "CAM_FLOOR_01",
+      "type": "main_floor",
+      "description": "Main floor coverage — F.O.H area, skincare wall, makeup counter",
+      "covers_zones": ["FOH", "SKINCARE_WALL", "FRAGRANCE", "NAIL_COUNTER", "MAKEUP_UNIT", "MENS_CARE", "MAYBELLINE", "FACES", "LAKME"]
+    },
+    {
+      "camera_id": "CAM_BILLING_01",
+      "type": "billing",
+      "description": "Cash counter / billing area on right wall",
+      "covers_zones": ["CASH_COUNTER", "BILLING_QUEUE"]
+    }
+  ],
+  "zones": [
+    {
+      "zone_id": "ENTRY_ZONE",
+      "zone_name": "Entry / Exit",
+      "sku_zone": null,
+      "camera_id": "CAM_ENTRY_01",
+      "polygon": [[0, 0.3], [0.15, 0.3], [0.15, 0.7], [0, 0.7]],
+      "is_billing": false
+    },
+    {
+      "zone_id": "SKINCARE_WALL",
+      "zone_name": "Skincare Wall",
+      "sku_zone": "SKINCARE",
+      "camera_id": "CAM_FLOOR_01",
+      "polygon": [[0.05, 0.0], [0.85, 0.0], [0.85, 0.25], [0.05, 0.25]],
+      "brands": ["EB", "TFS", "GV", "DermDoc", "Minimalist", "Aqualogica", "Pilgrim", "D&K"],
+      "is_billing": false
+    },
+    {
+      "zone_id": "FOH",
+      "zone_name": "Front of House",
+      "sku_zone": "FOH",
+      "camera_id": "CAM_FLOOR_01",
+      "polygon": [[0.15, 0.25], [0.75, 0.25], [0.75, 0.75], [0.15, 0.75]],
+      "is_billing": false
+    },
+    {
+      "zone_id": "FRAGRANCE",
+      "zone_name": "Fragrance & Nail",
+      "sku_zone": "FRAGRANCE",
+      "camera_id": "CAM_FLOOR_01",
+      "polygon": [[0.15, 0.3], [0.3, 0.3], [0.3, 0.7], [0.15, 0.7]],
+      "is_billing": false
+    },
+    {
+      "zone_id": "MAKEUP_UNIT",
+      "zone_name": "Makeup Unit",
+      "sku_zone": "MAKEUP",
+      "camera_id": "CAM_FLOOR_01",
+      "polygon": [[0.35, 0.3], [0.65, 0.3], [0.65, 0.7], [0.35, 0.7]],
+      "is_billing": false
+    },
+    {
+      "zone_id": "MAKEUP_WALL",
+      "zone_name": "Makeup Wall (Bottom)",
+      "sku_zone": "MAKEUP",
+      "camera_id": "CAM_FLOOR_01",
+      "polygon": [[0.05, 0.75], [0.85, 0.75], [0.85, 1.0], [0.05, 1.0]],
+      "brands": ["Maybelline", "Faces", "Lakme", "Swiss+", "Mars+Nybae", "Alps", "Loreal", "Beauty Essential"],
+      "is_billing": false
+    },
+    {
+      "zone_id": "MENS_CARE",
+      "zone_name": "Mens Care",
+      "sku_zone": "MENS_CARE",
+      "camera_id": "CAM_FLOOR_01",
+      "polygon": [[0.48, 0.75], [0.6, 0.75], [0.6, 1.0], [0.48, 1.0]],
+      "is_billing": false
+    },
+    {
+      "zone_id": "CASH_COUNTER",
+      "zone_name": "Cash Counter",
+      "sku_zone": null,
+      "camera_id": "CAM_BILLING_01",
+      "polygon": [[0.0, 0.1], [1.0, 0.1], [1.0, 0.6], [0.0, 0.6]],
+      "is_billing": true
+    },
+    {
+      "zone_id": "BILLING_QUEUE",
+      "zone_name": "Billing Queue Area",
+      "sku_zone": null,
+      "camera_id": "CAM_BILLING_01",
+      "polygon": [[0.0, 0.6], [1.0, 0.6], [1.0, 1.0], [0.0, 1.0]],
+      "is_billing": true
+    }
+  ],
+  "tv_screen_region": {
+    "camera_id": "CAM_FLOOR_01",
+    "note": "55-inch LED panel on right wall — stationary detections in this region should be filtered",
+    "approx_bbox_ratio": [0.85, 0.2, 0.98, 0.6]
+  },
+  "entry_threshold": {
+    "camera_id": "CAM_ENTRY_01",
+    "line_y_ratio": 0.5,
+    "note": "Centroid above this line = outside, below = inside store"
+  }
+}

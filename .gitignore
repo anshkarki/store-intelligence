@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.coverage
+htmlcov/
+
+*.db
+*.db-wal
+*.db-shm
+
+*.log
+
+yolov8s.pt
+
+venv/
+.venv/data/clips/
