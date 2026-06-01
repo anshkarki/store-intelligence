@@ -7,7 +7,7 @@ Real-time retail analytics pipeline from CCTV footage — built for Purplle's Br
 ```bash
 git clone <your-repo-url> store-intelligence && cd store-intelligence
 cp /path/to/pos_transactions.csv data/
-cp /path/to/video_clips/* data/clips/          # optional — demo events generated if absent
+cp /path/to/video_clips/* data/clips/         
 docker compose build
 docker compose up
 ```
